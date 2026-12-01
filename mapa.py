@@ -1,7 +1,13 @@
 # -*- coding: utf-8 -*-
 # mapa.py — os dados do problema (Fase 1).
-# Mapa da Romênia e heurística de distância em linha reta até Bucareste.
+# Este módulo declara os dados; executar `python mapa.py` não inicia a busca.
+# mapa_romenia é uma lista de adjacência: cada cidade aponta para pares
+# (vizinho, quilômetros). Como as estradas permitem ida e volta, cada ligação
+# aparece nas listas das duas cidades.
 
+# Grafo do problema. Exemplo no terminal interativo:
+# >>> print(mapa_romenia['Arad'])
+# [('Zerind', 75), ('Sibiu', 140), ('Timisoara', 118)]
 mapa_romenia = {
     'Arad': [('Zerind', 75), ('Sibiu', 140), ('Timisoara', 118)],
     'Zerind': [('Arad', 75), ('Oradea', 71)],
@@ -27,6 +33,8 @@ mapa_romenia = {
     'Neamt': [('Iasi', 87)],
 }
 
+# h(n) estima quantos quilômetros em linha reta faltam de cada cidade até
+# Bucharest. A busca soma esse valor ao custo já percorrido, g(n).
 heuristica_bucareste = {
     'Arad': 366, 'Bucharest': 0, 'Craiova': 160, 'Drobeta': 242, 'Eforie': 161,
     'Fagaras': 176, 'Giurgiu': 77, 'Hirsova': 151, 'Iasi': 226, 'Lugoj': 244,
