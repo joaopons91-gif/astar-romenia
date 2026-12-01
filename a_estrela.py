@@ -10,6 +10,8 @@
 from mapa import mapa_romenia, heuristica_bucareste
 
 
+# Converte os nós da fronteira em uma linha curta para acompanhar as escolhas
+# da busca sem imprimir a tupla inteira e a lista completa de cada caminho.
 def resumo_fronteira(fronteira):
     """Resume a fronteira como Cidade(f), separado por vírgulas."""
     return ', '.join(f'{cidade}({f})' for f, g, cidade, caminho in fronteira)
@@ -17,6 +19,8 @@ def resumo_fronteira(fronteira):
 
 def busca_a_estrela(inicio, objetivo, grafo, heuristica, mostrar=True):
     """Busca A* em um grafo; devolve (caminho, custo) ou (None, infinito)."""
+    # O nó guarda estimativa f, custo real g, cidade e caminho desde a origem.
+    # explorados impede ciclos; iteracao conta quantas cidades saíram da fila.
     fronteira = [(heuristica[inicio], 0, inicio, [inicio])]
     explorados = set()
     iteracao = 0
@@ -25,6 +29,8 @@ def busca_a_estrela(inicio, objetivo, grafo, heuristica, mostrar=True):
         print(f'--- Busca A* de {inicio} para {objetivo} ---')
 
     while fronteira:
+        # Retira o menor f. Quando mostrar=False, o algoritmo calcula igual,
+        # mas não imprime o rastro de depuração.
         iteracao = iteracao + 1
         fronteira.sort(key=lambda no: no[0])
         f_atual, g_atual, cidade_atual, caminho = fronteira.pop(0)
@@ -34,6 +40,8 @@ def busca_a_estrela(inicio, objetivo, grafo, heuristica, mostrar=True):
                   f'g(n)={g_atual}, h(n)={heuristica[cidade_atual]} '
                   f'-> f(n)={f_atual}')
 
+        # A* encerra quando o objetivo se torna o melhor nó disponível e sai
+        # da fronteira; a rota e o custo g já estão completos nesse nó.
         if cidade_atual == objetivo:
             return caminho, g_atual
 
@@ -41,6 +49,8 @@ def busca_a_estrela(inicio, objetivo, grafo, heuristica, mostrar=True):
             continue
         explorados.add(cidade_atual)
 
+        # grafo.get fornece [] se faltar a cidade. Cada vizinho gera um novo
+        # nó; a lista caminho + [vizinho] não altera o caminho do nó atual.
         for vizinho, custo_estrada in grafo.get(cidade_atual, []):
             if vizinho not in explorados:
                 novo_g = g_atual + custo_estrada
@@ -55,6 +65,7 @@ def busca_a_estrela(inicio, objetivo, grafo, heuristica, mostrar=True):
 
 
 def main():
+    # Executa Arad -> Bucharest com rastro e mostra o resultado completo.
     caminho, custo = busca_a_estrela('Arad', 'Bucharest',
                                      mapa_romenia, heuristica_bucareste)
     print()
@@ -65,6 +76,7 @@ def main():
     else:
         print('Não foi possível encontrar um caminho.')
 
+    # Conferência pedida no roteiro: 418 km e quatro estradas, como no livro.
     if caminho and custo == 418 and len(caminho) - 1 == 4:
         print('Conferido: igual ao livro (418 km, 4 passos).')
     else:
@@ -72,6 +84,8 @@ def main():
 
     print()
     print('--- Outras origens (sem rastro) ---')
+    # Reutiliza a mesma função em outras origens. mostrar=False deixa a saída
+    # enxuta e demonstra que a função é geral, não fixa em Arad.
     for origem in ['Timisoara', 'Oradea', 'Craiova', 'Iasi']:
         caminho, custo = busca_a_estrela(origem, 'Bucharest', mapa_romenia,
                                          heuristica_bucareste, mostrar=False)
