@@ -34,6 +34,11 @@ Conferido: igual ao livro (418 km, 4 passos).
 | `fase5_busca.py` | Busca A* com laço `while` |
 | `a_estrela.py` | Programa completo da busca A* |
 
+## Documentação do projeto
+
+- [Guia comentado do código, com exemplos de saída](docs/guia_comentado.md)
+- [Diagramas UML revisados](docs/uml.md)
+
 ## Licença e referência
 
 Exercício acadêmico baseado em Russell e Norvig, *Inteligência Artificial*, 3ª edição, capítulo 3.
