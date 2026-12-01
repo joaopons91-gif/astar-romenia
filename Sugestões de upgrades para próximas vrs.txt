@@ -1,0 +1,5 @@
+Sugestões de upgrades para próximas versões:
+1. Comparação visual dos algoritmos: mostrar A* encontrando 418 km em 6 iterações, busca gulosa chegando a 450 km e custo uniforme encontrando 418 km em mais iterações. Isso deixa claro por que a combinação f = g + h importa.
+2. Testes automatizados: conferir o caminho e custo esperados, o custo de cada rota e o comportamento quando não existe caminho. Um workflow simples do GitHub Actions poderia executar esses testes a cada atualização.
+3. Evidência da execução: adicionar uma captura do terminal com python a_estrela.py e outra do histórico de commits com a tag v1.0. Você já incluiu a evidência da tag; a saída do programa completaria a demonstração.
+4. Roteiro curto de apresentação: explicar o problema, mostrar como g, h e f orientam a busca e terminar com o resultado de 418 km.
